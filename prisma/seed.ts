@@ -250,6 +250,16 @@ async function main() {
       isActive: true,
     },
     {
+      id: 'discount-winterspecial2027',
+      code: 'WINTERSPECIAL2027',
+      description: 'Winter 2027 Special — $10 off ($145.00 final tuition)',
+      sponsorName: 'Winter 2027 Special',
+      discountPercent: 6.45,
+      usageLimit: null,
+      usedCount: 0,
+      isActive: true,
+    },
+    {
       id: 'discount-elevatecoders100',
       code: 'ELEVATECODERS100',
       description: 'Full Scholarship — 100% off ($0 final tuition)',
