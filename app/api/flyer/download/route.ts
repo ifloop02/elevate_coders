@@ -48,7 +48,7 @@ export async function GET() {
     // Direct binary JPEG embedding in PDF XObject prevents Base64 zoom canvas blanking
     const doc = React.createElement(
       Document,
-      { title: 'Elevate Coders Fall 2026 Flyer' },
+      { title: 'Elevate Coders Winter 2027 Flyer' },
       React.createElement(
         Page,
         { size: [612, 792], style: styles.page },
@@ -61,7 +61,7 @@ export async function GET() {
     return new NextResponse(new Uint8Array(pdfBuffer), {
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': 'inline; filename="Elevate-Coders-Fall-2026-Flyer.pdf"',
+        'Content-Disposition': 'inline; filename="Elevate-Coders-Winter-2027-Flyer.pdf"',
       },
     })
   } catch (err) {

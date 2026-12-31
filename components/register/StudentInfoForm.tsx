@@ -17,7 +17,7 @@ interface StudentInfoFormProps {
 }
 
 // Age is evaluated as of program start date
-const PROGRAM_START = new Date('2026-10-15T12:00:00')
+const PROGRAM_START = new Date('2027-01-28T12:00:00')
 
 function calcAge(dob: string): number | null {
   if (!dob) return null
@@ -109,7 +109,7 @@ export default function StudentInfoForm({
           style={{ maxWidth: '220px' }}
         />
         <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
-          Age is calculated as of program start: <strong>October 15, 2026</strong>.
+          Age is calculated as of program start: <strong>January 28, 2027</strong>.
         </div>
 
         {/* ── Zone: In Range ── */}
@@ -252,8 +252,8 @@ export default function StudentInfoForm({
               <span>Age {age} is above our recommended range of 7–12</span>
             </div>
             <p style={{ color: '#6B7280', marginBottom: '12px', lineHeight: 1.6, margin: '0 0 12px' }}>
-              This program is paced for students aged 7–12. Older students may find Level 1 less challenging — however,
-              Level 2 covers advanced topics (physics engines, AI pathfinding, UI systems) that many teens find engaging.
+              This program is paced for students aged 7–12. Older students may find Core Game Builders less challenging — however,
+              Pro Game Studio covers advanced systems (state machines, projectile ballistics, 2D grids, procedural worlds) that many teens find engaging.
               Enrollment remains open.
             </p>
             <label

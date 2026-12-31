@@ -113,21 +113,21 @@ async function main() {
   console.log('✅ Summer 2026 weeks seeded.')
 
   // ─────────────────────────────────────────────────
-  // FALL 2026 — 8 Thursday Sessions starting October 15th (Skipping Thanksgiving Nov 26)
-  // Class 1 (Beginner): 5:00 PM – 6:00 PM
-  // Class 2 (Level 2): 6:00 PM – 7:00 PM (Prerequisite required)
+  // WINTER 2027 — 8 Thursday Sessions starting January 28, 2027 (No class Feb 11)
+  // Class 1 (Core Game Builders): 5:30 PM – 6:30 PM
+  // Class 2 (Pro Game Studio):    6:30 PM – 7:30 PM (Prerequisite required)
   // ─────────────────────────────────────────────────
-  const { ALL_FALL_SESSIONS } = await import('../lib/curriculum')
+  const { ALL_WINTER_SESSIONS } = await import('../lib/curriculum')
 
-  for (const s of ALL_FALL_SESSIONS) {
+  for (const s of ALL_WINTER_SESSIONS) {
     const sessionDate = new Date(s.date)
     await prisma.weekBlock.upsert({
       where: { id: s.id },
       create: {
         id: s.id,
         weekNumber: s.weekNumber,
-        season: SeasonType.FALL,
-        year: 2026,
+        season: SeasonType.WINTER,
+        year: 2027,
         startDate: sessionDate,
         endDate: sessionDate,
         dayOfWeek: s.dayOfWeek,
@@ -136,7 +136,7 @@ async function main() {
         curriculumLabel: s.title,
         description: s.project || s.concept,
         requiresPrerequisite: s.requiresPrerequisite,
-        level: s.level === 'LEVEL_2' ? 'INTERMEDIATE' : 'BEGINNER',
+        level: s.level === 'PRO' ? 'ADVANCED' : 'BEGINNER',
         pricePerUnit: s.pricePerUnit,
         isActive: true,
         track: null,
@@ -145,17 +145,20 @@ async function main() {
         curriculumLabel: s.title,
         description: s.project || s.concept,
         weekNumber: s.weekNumber,
+        startDate: sessionDate,
+        endDate: sessionDate,
+        startTime: s.startTime,
+        endTime: s.endTime,
+        pricePerUnit: s.pricePerUnit,
         isActive: true,
       },
     })
   }
 
-  console.log('✅ Fall 2026 Thursday sessions seeded with full weekly curriculum titles.')
-
-  console.log('✅ Fall 2026 Thursday sessions seeded.')
+  console.log('✅ Winter 2027 Thursday sessions seeded with full weekly curriculum titles.')
 
   // ─────────────────────────────────────────────────
-  // DISCOUNT CODES
+  // DISCOUNT CODES (Winter 2027 — $155 full tuition)
   // ─────────────────────────────────────────────────
   console.log('🔄 Cleaning up old discount codes...')
   // Safely decouple any registrations referencing old discounts
@@ -167,10 +170,10 @@ async function main() {
 
   const discountCodes = [
     {
-      id: 'discount-falleasypass',
-      code: 'FALLEASYPASS',
-      description: 'Fall Easy Pass — 37.5% off ($125 final tuition)',
-      sponsorName: 'Fall Easy Pass',
+      id: 'discount-wintereasypass',
+      code: 'WINTEREASYPASS',
+      description: 'Winter Easy Pass — 37.5% off ($96.88 final tuition)',
+      sponsorName: 'Winter Easy Pass',
       discountPercent: 37.5,
       usageLimit: 5,
       usedCount: 0,
@@ -179,7 +182,7 @@ async function main() {
     {
       id: 'discount-elevateallstars',
       code: 'ELEVATEALLSTARS',
-      description: 'Elevate All-Stars Group Special — 25% off',
+      description: 'Elevate All-Stars Group Special — 25% off ($116.25 final tuition)',
       sponsorName: 'All-Stars Group',
       discountPercent: 25.0,
       usageLimit: 4,
@@ -187,9 +190,9 @@ async function main() {
       isActive: true,
     },
     {
-      id: 'discount-fallfirst2',
-      code: 'FALLFIRST2',
-      description: 'Early Bird Registers — 20% off',
+      id: 'discount-winterfirst2',
+      code: 'WINTERFIRST2',
+      description: 'Early Bird Registers — 20% off ($124.00 final tuition)',
       sponsorName: null,
       discountPercent: 20.0,
       usageLimit: 2,
@@ -197,9 +200,9 @@ async function main() {
       isActive: true,
     },
     {
-      id: 'discount-fall50',
-      code: 'FALL50',
-      description: 'Fall Special 50% Off for Team Elevate',
+      id: 'discount-winter50',
+      code: 'WINTER50',
+      description: 'Winter Special 50% Off for Team Elevate ($77.50 final tuition)',
       sponsorName: 'Team Elevate',
       discountPercent: 50.0,
       usageLimit: 3,
@@ -209,7 +212,7 @@ async function main() {
     {
       id: 'discount-alumni10',
       code: 'ALUMNI10',
-      description: 'Returning Alumni Family — 16% loyalty discount',
+      description: 'Returning Alumni Family — 16% loyalty discount ($130.20 final tuition)',
       sponsorName: null,
       discountPercent: 16.0,
       usageLimit: 5,
@@ -219,7 +222,7 @@ async function main() {
     {
       id: 'discount-gscs15',
       code: 'GSCS15',
-      description: 'School Discount — 15% off',
+      description: 'School Discount — 15% off ($131.75 final tuition)',
       sponsorName: 'GSCS',
       discountPercent: 15.0,
       usageLimit: 5,
@@ -229,7 +232,7 @@ async function main() {
     {
       id: 'discount-elev8academy',
       code: 'ELEV8ACADEMY',
-      description: 'Team Special — 70% off',
+      description: 'Team Special — 70% off ($46.50 final tuition)',
       sponsorName: 'Team Special',
       discountPercent: 70.0,
       usageLimit: 2,
@@ -237,10 +240,10 @@ async function main() {
       isActive: true,
     },
     {
-      id: 'discount-fallback25',
-      code: 'FALLBACK25',
-      description: 'Fall Special — $25 off ($175 tuition)',
-      sponsorName: 'Fall Special',
+      id: 'discount-winterback25',
+      code: 'WINTERBACK25',
+      description: 'Winter Special — 12.5% off ($135.63 final tuition)',
+      sponsorName: 'Winter Special',
       discountPercent: 12.5,
       usageLimit: 5,
       usedCount: 0,

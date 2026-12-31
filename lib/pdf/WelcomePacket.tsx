@@ -220,7 +220,7 @@ export default function WelcomePacketPDF({
     <Document
       title={`Elevate Coders Welcome Packet — ${studentName}`}
       author="Elevate Coders"
-      subject="Fall 2026 Welcome Packet"
+      subject="Winter 2027 Welcome Packet"
     >
       <Page size="A4" style={styles.page}>
         {/* Header */}
@@ -230,15 +230,15 @@ export default function WelcomePacketPDF({
             <Text style={styles.headerAccentText}>Coders</Text>
           </View>
           <Text style={styles.headerSubtitle}>
-            Fall 2026 Welcome Packet &amp; Setup Guide — {track} Track{levelName ? ` (${levelName})` : ''}
+            Winter 2027 Welcome Packet &amp; Setup Guide — {track} Track{levelName ? ` (${levelName})` : ''}
           </Text>
         </View>
 
         <View style={styles.body}>
           {/* Greeting */}
-          <Text style={styles.greeting}>Welcome, {studentName}! 🎉</Text>
+          <Text style={styles.greeting}>Welcome, {studentName}!</Text>
           <Text style={styles.paragraph}>
-            We&apos;re thrilled to have you joining the Elevate Coders Fall 2026 program!
+            We&apos;re thrilled to have you joining the Elevate Coders Winter 2027 program!
             Please follow the software setup steps below on the laptop your child will bring to class (Windows or Mac).
           </Text>
 
@@ -260,7 +260,7 @@ export default function WelcomePacketPDF({
 
           {/* Step 1 — Install Scratch Desktop */}
           <Text style={styles.sectionTitle}>
-            Step 1 — Install Scratch Desktop {isLevel2 ? '(Module Foundations)' : '(Required for All Beginner Sessions)'}
+            Step 1 — Install Scratch Desktop {isLevel2 ? '(Required for Pro Game Studio)' : '(Required for Core Game Builders)'}
           </Text>
           <Text style={styles.paragraph}>
             Scratch Desktop lets your child create and run Scratch projects offline during class.
@@ -290,12 +290,12 @@ export default function WelcomePacketPDF({
 
           {/* Step 2 — Install Thonny Python IDE */}
           <Text style={styles.sectionTitle}>
-            Step 2 — Install Thonny Python IDE {isLevel2 ? '(Required for Level 2 Class)' : '(Optional — Level 2 only)'}
+            Step 2 — Install Thonny Python IDE {isLevel2 ? '(Recommended for Pro Game Studio)' : '(Optional — Pro Game Studio only)'}
           </Text>
           <Text style={styles.paragraph}>
             {isLevel2
-              ? 'Required for Level 2 Thursday sessions. Thonny is an easy-to-use Python IDE with a built-in interpreter.'
-              : 'Only required if enrolled in Level 2 sessions or Python modules. Beginners do not need to install this yet.'}
+              ? 'Recommended for Pro Game Studio Thursday sessions as we bridge game architecture concepts toward text-based Python coding.'
+              : 'Only needed for advanced Pro Game Studio modules. Core Game Builders students do not need to install this yet.'}
           </Text>
 
           {/* Windows Thonny */}
@@ -321,10 +321,10 @@ export default function WelcomePacketPDF({
           {/* Checklist */}
           <Text style={styles.sectionTitle}>Checklist for Day 1</Text>
           <View style={styles.infoBox}>
-            <Text style={styles.infoBoxText}>☐  Laptop with {isLevel2 ? 'Scratch Desktop and Thonny' : 'Scratch Desktop'} installed</Text>
-            <Text style={styles.infoBoxText}>☐  Laptop charger / power cable</Text>
-            <Text style={styles.infoBoxText}>☐  Water bottle (labeled with student name)</Text>
-            <Text style={styles.infoBoxText}>☐  Nut-free snack</Text>
+            <Text style={styles.infoBoxText}>[ ]  Laptop with {isLevel2 ? 'Scratch Desktop and Thonny' : 'Scratch Desktop'} installed</Text>
+            <Text style={styles.infoBoxText}>[ ]  Laptop charger / power cable</Text>
+            <Text style={styles.infoBoxText}>[ ]  Water bottle (labeled with student name)</Text>
+            <Text style={styles.infoBoxText}>[ ]  Nut-free snack</Text>
           </View>
 
           {/* Contact */}
@@ -338,7 +338,7 @@ export default function WelcomePacketPDF({
 
         {/* Footer */}
         <View style={styles.footer} fixed>
-          <Text style={styles.footerText}>© 2026 Elevate Coders Academy — Fall Welcome Packet</Text>
+          <Text style={styles.footerText}>© 2027 Elevate Coders Academy — Winter Welcome Packet</Text>
           <Text style={styles.footerText}>elevatecoders.com</Text>
         </View>
       </Page>

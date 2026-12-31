@@ -42,6 +42,7 @@ enum ReferralStatus {
 enum SeasonType {
   SUMMER
   FALL
+  WINTER
 }
 
 // ─────────────────────────────────────────────────────────────────

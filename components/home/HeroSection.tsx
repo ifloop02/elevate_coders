@@ -6,8 +6,8 @@ import { useEffect, useState } from 'react'
 
 const stats = [
   { value: '7–12', label: 'Age Range' },
-  { value: '$200', label: 'Per Camp' },
-  { value: '8', label: 'Fall Weeks' },
+  { value: '$155', label: 'Full 8 Weeks' },
+  { value: '8', label: 'Winter Weeks' },
 ]
 
 export default function HeroSection() {
@@ -54,7 +54,7 @@ export default function HeroSection() {
             }}
           >
             <Zap size={13} fill="currentColor" />
-            Fall 2026 Registration Open — Starts October 15th
+            Winter 2027 Registration Open — Starts January 28th
           </div>
 
           {/* Headline */}
@@ -84,9 +84,9 @@ export default function HeroSection() {
               maxWidth: '480px',
             }}
           >
-            8-week Fall coding program for ages 7–12. Every Thursday starting October 15th (skipping Thanksgiving week).
-            From Scratch foundations to Advanced Game Mechanics, your child learns real programming skills in a supportive,
-            inclusive environment.
+            8-week Winter coding program for ages 7–12. Every Thursday starting January 28th (no class February 11th).
+            From Core Game Builders to Pro Game Studio, your child advances to the next phase of real programming skills
+            in a supportive, inclusive environment.
           </p>
 
           {/* CTAs */}
@@ -109,6 +109,34 @@ export default function HeroSection() {
               }}
             >
               View Program Tracks
+            </a>
+          </div>
+
+          {/* About Us & Mission link */}
+          <div style={{ marginTop: '20px' }}>
+            <a
+              href="#about"
+              onClick={(e) => {
+                e.preventDefault()
+                const el = document.getElementById('about')
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                } else {
+                  window.location.hash = '#about'
+                }
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontSize: '15px',
+                fontWeight: 600,
+                color: 'var(--brand-purple)',
+                textDecoration: 'none',
+              }}
+            >
+              Learn more about us and our mission
+              <ArrowRight size={16} />
             </a>
           </div>
 

@@ -35,7 +35,11 @@ export default function Footer() {
             }}
           />
           <span style={{ fontFamily: 'Outfit, sans-serif', fontWeight: 700, fontSize: '15px', color: 'var(--text-primary)' }}>
-            Elevate <span style={{ color: 'var(--brand-purple)' }}>Coders</span>
+            Elevate <span style={{ color: 'var(--brand-purple)' }}>Coders Academy</span>
+          </span>
+          <span style={{ color: 'var(--border-light)' }}>•</span>
+          <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)' }}>
+            An <span style={{ color: 'var(--brand-purple)' }}>Elevate Guild</span> Program
           </span>
         </div>
 

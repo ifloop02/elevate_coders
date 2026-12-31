@@ -1,6 +1,6 @@
 'use client'
 
-import { Monitor, Code2, Receipt, Rocket } from 'lucide-react'
+import { Monitor, Code2, Receipt, Rocket, Award, Trophy, GraduationCap, Sparkles } from 'lucide-react'
 
 const steps = [
   {
@@ -117,32 +117,113 @@ export default function HowItWorks() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer
+      {/* Elevate Guild Parent Brand Spotlight */}
+      <section
         style={{
-          background: 'var(--bg-base)',
-          borderTop: '1px solid var(--border-light)',
-          padding: '24px 0',
+          padding: '72px 0',
+          background: 'linear-gradient(135deg, #1E1B4B 0%, #312E81 60%, #4C1D95 100%)',
+          color: 'white',
         }}
       >
-        <div
-          className="container-app"
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '12px',
-            fontSize: '13px',
-            color: 'var(--text-muted)',
-          }}
-        >
-          <span>© 2026 Elevate Coders. All rights reserved.</span>
-          <span style={{ fontWeight: 500, color: 'var(--text-secondary)' }}>
-            California Educational Services — 0% Sales Tax
-          </span>
+        <div className="container-app">
+          <div
+            style={{
+              maxWidth: '880px',
+              margin: '0 auto',
+              textAlign: 'center',
+            }}
+          >
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: 'rgba(255, 255, 255, 0.12)',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                borderRadius: 'var(--radius-full)',
+                padding: '5px 14px',
+                fontSize: '11px',
+                fontWeight: 700,
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                color: '#DDD6FE',
+                marginBottom: '16px',
+              }}
+            >
+              <Award size={13} />
+              Part of the Elevate Guild Family
+            </div>
+
+            <h2
+              style={{
+                fontFamily: 'Outfit, sans-serif',
+                fontSize: 'clamp(26px, 3.8vw, 38px)',
+                fontWeight: 800,
+                color: '#FFFFFF',
+                marginBottom: '14px',
+              }}
+            >
+              Elevate Guild
+            </h2>
+
+            <p
+              style={{
+                fontSize: '15px',
+                lineHeight: 1.75,
+                color: 'rgba(255, 255, 255, 0.85)',
+                maxWidth: '680px',
+                margin: '0 auto 28px',
+              }}
+            >
+              <strong>Elevate Guild</strong> is our broader youth achievement and development brand dedicated
+              to nurturing excellence across athletics, academics, community spotlights, and technology.{' '}
+              <strong>Elevate Coders Academy</strong> serves as Elevate Guild&apos;s dedicated division for
+              coding, technology, AI, and computer science education.
+            </p>
+
+            {/* Elevate Guild Pillars */}
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'center',
+                flexWrap: 'wrap',
+                gap: '10px',
+              }}
+            >
+              {[
+                { label: 'Scholars', icon: GraduationCap, active: false },
+                { label: 'Coding & AI • Elevate Coders Academy', icon: Code2, active: true },
+                { label: 'Athletics', icon: Trophy, active: false },
+                { label: 'Spotlights', icon: Sparkles, active: false },
+              ].map((item) => {
+                const PillIcon = item.icon
+                return (
+                  <div
+                    key={item.label}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '7px',
+                      padding: '8px 16px',
+                      borderRadius: 'var(--radius-full)',
+                      fontSize: '13px',
+                      fontWeight: item.active ? 700 : 500,
+                      background: item.active ? '#7C3AED' : 'rgba(255, 255, 255, 0.09)',
+                      border: item.active
+                        ? '1px solid #C4B5FD'
+                        : '1px solid rgba(255, 255, 255, 0.16)',
+                      color: '#FFFFFF',
+                    }}
+                  >
+                    <PillIcon size={14} color={item.active ? '#EDE9FE' : '#C4B5FD'} />
+                    {item.label}
+                  </div>
+                )
+              })}
+            </div>
+          </div>
         </div>
-      </footer>
+      </section>
     </>
   )
 }

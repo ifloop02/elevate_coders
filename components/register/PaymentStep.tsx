@@ -165,7 +165,7 @@ export default function PaymentStep({
         amountCents,
         parentEmail,
         parentName,
-        description: `Elevate Coders Fall 2026 — ${parentName}`,
+        description: `Elevate Coders Winter 2027 — ${parentName}`,
       }),
     })
       .then((r) => r.json())

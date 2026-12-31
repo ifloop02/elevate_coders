@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { RegistrationSubmitSchema } from '@/lib/validation'
-import { calculatePricing } from '@/lib/proration'
+import { calculatePricing, PRICE_PER_SESSION, VACATION_CREDIT_PER_SESSION } from '@/lib/proration'
 import { buildInvoicePayload } from '@/lib/invoice'
 import { sendRegistrationAlert } from '@/lib/email'
 import { getSessionById } from '@/lib/curriculum'
@@ -39,28 +39,28 @@ export async function POST(request: NextRequest) {
     const weekBlocks: WeekBlock[] = []
     for (const id of weekSelection.weekBlockIds) {
       const session = getSessionById(id)
-      const isLevel2 = id.includes('lvl2') || id.includes('advanced')
+      const isPro = id.includes('pro') || id.includes('lvl2') || id.includes('advanced')
       const weekNum = session?.weekNumber ?? (parseInt(id.split('-').pop() || '1') || 1)
-      const title = session?.title ?? (isLevel2 ? `Level 2 Session ${weekNum}` : `Beginner Session ${weekNum}`)
-      const date = session ? new Date(session.date) : new Date('2026-10-15')
+      const title = session?.title ?? (isPro ? `Pro Game Studio Session ${weekNum}` : `Core Game Builders Session ${weekNum}`)
+      const date = session ? new Date(session.date) : new Date('2027-01-28')
 
       const block = await prisma.weekBlock.upsert({
         where: { id },
         create: {
           id,
           weekNumber: weekNum,
-          season: 'FALL',
-          year: 2026,
+          season: 'WINTER',
+          year: 2027,
           startDate: date,
           endDate: date,
           dayOfWeek: 'Thursday',
-          startTime: session?.startTime ?? (isLevel2 ? '18:00' : '17:00'),
-          endTime: session?.endTime ?? (isLevel2 ? '19:00' : '18:00'),
+          startTime: session?.startTime ?? (isPro ? '18:30' : '17:30'),
+          endTime: session?.endTime ?? (isPro ? '19:30' : '18:30'),
           curriculumLabel: title,
           description: session?.project ?? session?.concept ?? '',
-          requiresPrerequisite: isLevel2,
-          level: isLevel2 ? 'INTERMEDIATE' : 'BEGINNER',
-          pricePerUnit: session?.pricePerUnit ?? 25.0,
+          requiresPrerequisite: isPro,
+          level: isPro ? 'ADVANCED' : 'BEGINNER',
+          pricePerUnit: session?.pricePerUnit ?? PRICE_PER_SESSION,
           isActive: true,
           track: null,
         },
@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
     if (requiresPrereq && !student.completedBeginnerCourse && !student.hasVerifiedOutsideExp) {
       return NextResponse.json(
         {
-          error: 'Prerequisite required. Selected weeks include Python content (Weeks 5–8) which requires completion of the Beginners Course or verified outside experience.',
+          error: 'Prerequisite required. Pro Game Studio requires completion of a prior Elevate Coders cohort or verified outside coding experience.',
         },
         { status: 403 }
       )
@@ -218,10 +218,10 @@ export async function POST(request: NextRequest) {
             const vacDaysThisWeek = (weekSelection.vacationDates ?? []).filter(
               (v) => v.weekNumber === week.weekNumber
             ).length
-            const adjustedPrice = week.pricePerUnit - vacDaysThisWeek * 40
+            const adjustedPrice = week.pricePerUnit - vacDaysThisWeek * VACATION_CREDIT_PER_SESSION
             return {
               weekBlockId: week.id,
-              adjustedPrice: Math.max(0, adjustedPrice),
+              adjustedPrice: Math.max(0, Number(adjustedPrice.toFixed(2))),
             }
           }),
         },
@@ -230,7 +230,7 @@ export async function POST(request: NextRequest) {
               create: (weekSelection.vacationDates ?? []).map((v) => ({
                 missedDate: new Date(v.date),
                 weekNumber: v.weekNumber,
-                proratedCredit: 40,
+                proratedCredit: Number(VACATION_CREDIT_PER_SESSION.toFixed(2)),
                 reason: v.reason || null,
               })),
             }

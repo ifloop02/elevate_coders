@@ -70,7 +70,7 @@ export function buildInvoicePayload(
 
   return {
     invoice: {
-      externalId: `EC-2026-${registration.id}`,
+      externalId: `EC-2027-${registration.id}`,
       dueDate: 'immediate',
       customer: {
         legalName: parent.legalName,
@@ -85,10 +85,10 @@ export function buildInvoicePayload(
       taxNote: 'California Educational Services — 0% Sales Tax (Cal. Rev. & Tax. Code §6361)',
       total: registration.finalTotal,
       paymentOptions,
-      notes: `Elevate Coders Fall 2026 — ${registration.track === 'COED' ? 'Co-Ed Coding Camp' : 'All-Girls Coding Camp'}. Curriculum is cumulative; attendance in all selected weeks is strongly encouraged.`,
+      notes: `Elevate Coders Winter 2027 — ${registration.track === 'COED' ? 'Co-Ed Coding Program' : 'All-Girls Coding Program'}. Curriculum is cumulative; attendance in all selected weeks is strongly encouraged.`,
       metadata: {
         track: registration.track,
-        campSeason: 'FALL_2026',
+        campSeason: 'WINTER_2027',
         studentName: `${student.firstName} ${student.lastName}`,
         registrationId: registration.id,
         policyAgreedAt: registration.policyAgreedAt?.toISOString() ?? null,

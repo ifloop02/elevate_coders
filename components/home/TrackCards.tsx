@@ -7,13 +7,13 @@ const tracks = [
   {
     id: 'coed',
     label: 'TRACK A',
-    name: 'Co-Ed Fall Coding Program',
+    name: 'Co-Ed Winter Coding Program',
     description:
-      'All students ages 7–12 learn together in a collaborative environment. 8-week program running every Thursday starting October 15th.',
+      'All students ages 7–12 learn together in a collaborative environment. 8-week program running every Thursday starting January 28th (no class Feb 11th).',
     features: [
-      'Beginner Class: 5:00 PM – 6:00 PM',
-      'Level 2 Class: 6:00 PM – 7:00 PM',
-      'Scratch & Advanced Game Mechanics',
+      'Core Game Builders: 5:30 PM – 6:30 PM',
+      'Pro Game Studio: 6:30 PM – 7:30 PM',
+      'Next-Step Foundations & Advanced Systems',
       'End-of-program portfolio showcase',
     ],
     icon: Users,
@@ -35,7 +35,7 @@ const tracks = [
     features: [
       'Supportive all-girls environment',
       'Women-in-tech mentorship moments',
-      'Same Scratch + Advanced Mechanics curriculum',
+      'Same Core Game Builders + Pro Studio curriculum',
       'Community showcase events',
     ],
     icon: Sparkles,
@@ -71,10 +71,10 @@ export default function TrackCards() {
               marginBottom: '14px',
             }}
           >
-            Fall Program Tracks
+            Winter Program Tracks
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '16px', maxWidth: '520px', margin: '0 auto' }}>
-            Choose your child&apos;s program track. Both Beginner and Level 2 sessions run every Thursday starting October 15th.
+            Choose your child&apos;s program track. Both Core Game Builders and Pro Game Studio run every Thursday starting January 28th.
           </p>
         </div>
 

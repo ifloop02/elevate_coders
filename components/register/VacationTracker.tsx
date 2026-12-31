@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { MapPin, X, AlertTriangle } from 'lucide-react'
-import { formatCurrency, calculatePricing } from '@/lib/proration'
+import { formatCurrency, calculatePricing, VACATION_CREDIT_PER_SESSION } from '@/lib/proration'
 
 interface Week {
   id: string
@@ -24,16 +24,16 @@ interface VacationTrackerProps {
   onChange: (dates: VacationDate[]) => void
 }
 
-// Fall 2026 — Thursdays for 8 weeks starting Oct 15 (skipping Thanksgiving Nov 26)
+// Winter 2027 — Thursdays for 8 weeks starting Jan 28 (skipping Feb 11)
 const WEEK_DATES: Record<number, string[]> = {
-  1: ['2026-10-15'],
-  2: ['2026-10-22'],
-  3: ['2026-10-29'],
-  4: ['2026-11-05'],
-  5: ['2026-11-12'],
-  6: ['2026-11-19'],
-  7: ['2026-12-03'],
-  8: ['2026-12-10'],
+  1: ['2027-01-28'],
+  2: ['2027-02-04'],
+  3: ['2027-02-18'],
+  4: ['2027-02-25'],
+  5: ['2027-03-04'],
+  6: ['2027-03-11'],
+  7: ['2027-03-18'],
+  8: ['2027-03-25'],
 }
 
 const DAY_LABELS = ['Thu']
@@ -74,8 +74,8 @@ export default function VacationTracker({ weeks, vacationDates, onChange }: Vaca
         Vacation Tracker
       </h2>
       <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '8px' }}>
-        Planning to travel? Toggle any days your child will miss. We&apos;ll prorate your invoice at{' '}
-        <strong>$40 per missed day</strong> and arrange a learning packet for pickup.
+        Planning to travel? Toggle any sessions your child will miss. We&apos;ll prorate your invoice at{' '}
+        <strong>{formatCurrency(VACATION_CREDIT_PER_SESSION)} per missed session</strong> and arrange a learning packet for pickup.
       </p>
 
       {/* Reason input */}

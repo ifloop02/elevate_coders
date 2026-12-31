@@ -2,19 +2,91 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Zap, Menu, X } from 'lucide-react'
 
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/#schedule', label: 'Schedule' },
-  { href: '/#tracks', label: 'Tracks' },
-  { href: '/register', label: 'Register' },
+  { href: '/', label: 'Home', sectionId: null },
+  { href: '/#about', label: 'About Us', sectionId: 'about' },
+  { href: '/#tracks', label: 'Tracks', sectionId: 'tracks' },
+  { href: '/#schedule', label: 'Schedule', sectionId: 'schedule' },
+  { href: '/register', label: 'Register', sectionId: null },
 ]
 
 export default function Navbar() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [activeHash, setActiveHash] = useState<string>('/')
+
+  useEffect(() => {
+    if (pathname !== '/') return
+
+    const sections = [
+      { id: 'about', href: '/#about' },
+      { id: 'tracks', href: '/#tracks' },
+      { id: 'schedule', href: '/#schedule' },
+    ]
+
+    const updateActiveSection = () => {
+      const scrollY = window.scrollY
+      if (scrollY < 160) {
+        setActiveHash('/')
+        return
+      }
+
+      let current = '/'
+      for (const sec of sections) {
+        const el = document.getElementById(sec.id)
+        if (el) {
+          const top = el.getBoundingClientRect().top
+          if (top <= 160) {
+            current = sec.href
+          }
+        }
+      }
+      setActiveHash(current)
+    }
+
+    const onHashChange = () => {
+      const h = window.location.hash
+      if (h === '#about' || h === '#tracks' || h === '#schedule') {
+        setActiveHash(`/${h}`)
+      } else {
+        updateActiveSection()
+      }
+    }
+
+    onHashChange()
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('hashchange', onHashChange)
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('hashchange', onHashChange)
+    }
+  }, [pathname])
+
+  const isLinkActive = (href: string) => {
+    if (pathname !== '/') return pathname === href
+    return activeHash === href
+  }
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, link: (typeof navLinks)[number]) => {
+    setMobileOpen(false)
+    if (pathname === '/' && (link.href === '/' || link.sectionId)) {
+      e.preventDefault()
+      setActiveHash(link.href)
+      if (link.sectionId) {
+        const el = document.getElementById(link.sectionId)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          window.history.replaceState(null, '', link.href)
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        window.history.replaceState(null, '', '/')
+      }
+    }
+  }
 
   return (
     <header
@@ -83,16 +155,17 @@ export default function Navbar() {
           className="hidden-mobile"
         >
           {navLinks.map((link) => {
-            const isActive = pathname === link.href
+            const isActive = isLinkActive(link.href)
             return (
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={(e) => handleNavClick(e, link)}
                 style={{
                   padding: '7px 16px',
                   borderRadius: 'var(--radius-full)',
                   fontSize: '14px',
-                  fontWeight: 500,
+                  fontWeight: isActive ? 600 : 500,
                   textDecoration: 'none',
                   transition: 'all var(--transition-fast)',
                   background: isActive ? 'var(--bg-subtle)' : 'transparent',
@@ -146,17 +219,17 @@ export default function Navbar() {
           }}
         >
           {navLinks.map((link) => {
-            const isActive = pathname === link.href
+            const isActive = isLinkActive(link.href)
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleNavClick(e, link)}
                 style={{
                   padding: '10px 14px',
                   borderRadius: 'var(--radius-md)',
                   fontSize: '15px',
-                  fontWeight: 500,
+                  fontWeight: isActive ? 600 : 500,
                   textDecoration: 'none',
                   background: isActive ? 'var(--bg-subtle)' : 'transparent',
                   color: isActive ? 'var(--brand-purple)' : 'var(--text-primary)',

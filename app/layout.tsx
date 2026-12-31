@@ -4,12 +4,12 @@ import Navbar from '@/components/nav/Navbar'
 import Footer from '@/components/nav/Footer'
 
 export const metadata: Metadata = {
-  title: 'Elevate Coders — Fall 2026 Coding Program for Ages 7–12',
+  title: 'Elevate Coders — Winter 2027 Coding Program for Ages 7–12',
   description:
-    '8-week Thursday coding program for children ages 7–12. Beginner to Level 2 Advanced Game Mechanics in a supportive, inclusive environment.',
+    '8-week Thursday coding program for children ages 7–12. Core Game Builders (5:30 PM) & Pro Game Studio (6:30 PM) starting January 28, 2027.',
   keywords: [
     'kids coding camp',
-    'fall coding program',
+    'winter coding program',
     'learn to code for kids',
     'Scratch programming',
     'game mechanics for kids',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Elevate Coders — Where Young Coders Build the Future',
     description:
-      '8-week Thursday coding program for ages 7–12. Co-Ed & All-Girls tracks. Beginner Scratch to Level 2 Advanced Game Mechanics.',
+      '8-week Thursday Winter coding program for ages 7–12. Co-Ed & All-Girls tracks. Core Game Builders to Pro Game Studio.',
     type: 'website',
   },
 }

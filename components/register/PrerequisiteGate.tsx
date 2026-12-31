@@ -49,11 +49,11 @@ export default function PrerequisiteGate({ onVerified, onDismiss }: Prerequisite
           </div>
           <div>
             <h2 style={{ fontFamily: 'Outfit, sans-serif', fontSize: '20px', fontWeight: 700, marginBottom: '4px' }}>
-              Python Weeks — Prerequisite Required
+              Pro Game Studio — Prerequisite Required
             </h2>
             <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-              Weeks 5–8 cover Python programming and require a foundational Scratch background.
-              Please confirm your child&apos;s experience.
+              Pro Game Studio covers advanced game architecture and systems (state machines, ballistics, grids, and procedural generation) and requires prior coding experience.
+              Please confirm your child&apos;s background.
             </p>
           </div>
         </div>
@@ -74,8 +74,8 @@ export default function PrerequisiteGate({ onVerified, onDismiss }: Prerequisite
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <BookOpen size={18} color="var(--brand-purple)" />
                 <div>
-                  <div style={{ fontWeight: 600, fontSize: '15px' }}>Completed Elevate Coders Beginners Course</div>
-                  <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Summer 2026 or earlier cohort</div>
+                  <div style={{ fontWeight: 600, fontSize: '15px' }}>Completed Prior Elevate Coders Cohort</div>
+                  <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>Fall 2026, Summer 2026, or earlier cohort</div>
                 </div>
               </div>
             </button>
@@ -110,14 +110,14 @@ export default function PrerequisiteGate({ onVerified, onDismiss }: Prerequisite
 
         {mode === 'alumni' && (
           <div>
-            <label className="form-label">Which year did they complete the Beginners Course?</label>
+            <label className="form-label">Which cohort did they complete?</label>
             <select
               value={year}
               onChange={(e) => setYear(e.target.value)}
               className="form-input"
               style={{ maxWidth: '200px', marginBottom: '20px' }}
             >
-              <option value="2026">Summer 2026</option>
+              <option value="2026">Fall 2026 / Summer 2026</option>
             </select>
             <div style={{ display: 'flex', gap: '10px' }}>
               <button onClick={() => setMode('select')} className="btn btn-secondary btn-sm">← Back</button>

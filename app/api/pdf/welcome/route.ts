@@ -8,7 +8,8 @@ import WelcomePacketPDF, { PDFWeekItem } from '@/lib/pdf/WelcomePacket'
 import {
   getSessionById,
   getSessionByWeekAndLevel,
-  FALL_BEGINNER_SESSIONS,
+  WINTER_CORE_SESSIONS,
+  WINTER_PRO_SESSIONS,
 } from '@/lib/curriculum'
 
 export const runtime = 'nodejs' // Ensure this route always runs on Node.js, never Edge
@@ -17,6 +18,7 @@ export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url)
     const registrationId = searchParams.get('id')
+    const previewLevel = searchParams.get('level')?.toLowerCase()
 
     let studentName = 'Coder'
     let track = 'Co-Ed'
@@ -54,11 +56,15 @@ export async function GET(request: NextRequest) {
         track = registration.track === 'ALL_GIRLS' ? 'All-Girls' : 'Co-Ed'
 
         isLevel2 = registration.selectedWeeks.some(
-          (sw) => sw.weekBlock.level === 'INTERMEDIATE' || sw.weekBlock.id.includes('lvl2')
+          (sw) =>
+            sw.weekBlock.level === 'ADVANCED' ||
+            sw.weekBlock.level === 'INTERMEDIATE' ||
+            sw.weekBlock.id.includes('pro') ||
+            sw.weekBlock.id.includes('lvl2')
         )
         levelName = isLevel2
-          ? 'Level 2 Class • 6:00 PM – 7:00 PM'
-          : 'Beginner Class • 5:00 PM – 6:00 PM'
+          ? 'Pro Game Studio • 6:30 PM – 7:30 PM'
+          : 'Core Game Builders • 5:30 PM – 6:30 PM'
 
         weeks = registration.selectedWeeks
           .map((sw) => {
@@ -83,10 +89,14 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    // If no weeks (or direct preview without registration ID), use default 7 beginner sessions
+    // If no weeks (or direct preview without registration ID), use default 8 sessions for the requested level
     if (weeks.length === 0) {
-      levelName = 'Beginner Class • 5:00 PM – 6:00 PM'
-      weeks = FALL_BEGINNER_SESSIONS.map((s) => ({
+      isLevel2 = previewLevel === 'pro'
+      levelName = isLevel2
+        ? 'Pro Game Studio • 6:30 PM – 7:30 PM'
+        : 'Core Game Builders • 5:30 PM – 6:30 PM'
+      const previewSessions = isLevel2 ? WINTER_PRO_SESSIONS : WINTER_CORE_SESSIONS
+      weeks = previewSessions.map((s) => ({
         weekNumber: s.weekNumber,
         dates: s.dateFormatted,
         curriculum: s.title,
@@ -118,7 +128,7 @@ export async function GET(request: NextRequest) {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="Elevate-Coders-Welcome-Packet-2026.pdf"`,
+        'Content-Disposition': `attachment; filename="Elevate-Coders-Welcome-Packet-Winter-2027.pdf"`,
         'Cache-Control': 'no-store',
       },
     })
