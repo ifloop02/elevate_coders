@@ -4,6 +4,31 @@ import Link from 'next/link'
 import { Zap, ArrowRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
+const WINTER_THEME = true
+
+const snowflakes = [
+  { left: '4%', size: 26, duration: '11s', delay: '0s', opacity: 0.6, drift: '18px', glyph: '❄' },
+  { left: '10%', size: 18, duration: '14s', delay: '-3s', opacity: 0.5, drift: '-14px', glyph: '❅' },
+  { left: '16%', size: 30, duration: '12.5s', delay: '-6s', opacity: 0.55, drift: '22px', glyph: '❄' },
+  { left: '22%', size: 20, duration: '15s', delay: '-2s', opacity: 0.45, drift: '-18px', glyph: '❆' },
+  { left: '28%', size: 16, duration: '10.5s', delay: '-8s', opacity: 0.5, drift: '12px', glyph: '❅' },
+  { left: '34%', size: 28, duration: '13.5s', delay: '-4s', opacity: 0.5, drift: '-20px', glyph: '❄' },
+  { left: '41%', size: 20, duration: '16s', delay: '-1s', opacity: 0.45, drift: '16px', glyph: '❆' },
+  { left: '47%', size: 24, duration: '11.5s', delay: '-9s', opacity: 0.55, drift: '-12px', glyph: '❄' },
+  { left: '53%', size: 18, duration: '14.5s', delay: '-5s', opacity: 0.5, drift: '20px', glyph: '❅' },
+  { left: '59%', size: 32, duration: '13s', delay: '-7s', opacity: 0.6, drift: '-22px', glyph: '❄' },
+  { left: '65%', size: 22, duration: '15.5s', delay: '-2.5s', opacity: 0.45, drift: '14px', glyph: '❅' },
+  { left: '71%', size: 28, duration: '12s', delay: '-10s', opacity: 0.6, drift: '-16px', glyph: '❄' },
+  { left: '77%', size: 20, duration: '14s', delay: '-4.5s', opacity: 0.5, drift: '18px', glyph: '❆' },
+  { left: '83%', size: 32, duration: '11s', delay: '-6.5s', opacity: 0.65, drift: '-20px', glyph: '❄' },
+  { left: '89%', size: 24, duration: '15s', delay: '-1.5s', opacity: 0.55, drift: '15px', glyph: '❆' },
+  { left: '95%', size: 26, duration: '13s', delay: '-8.5s', opacity: 0.6, drift: '-15px', glyph: '❄' },
+  { left: '13%', size: 22, duration: '17s', delay: '-11s', opacity: 0.4, drift: '16px', glyph: '❅' },
+  { left: '38%', size: 26, duration: '16.5s', delay: '-12s', opacity: 0.45, drift: '-18px', glyph: '❄' },
+  { left: '62%', size: 22, duration: '17.5s', delay: '-3.5s', opacity: 0.45, drift: '20px', glyph: '❆' },
+  { left: '86%', size: 20, duration: '16s', delay: '-9.5s', opacity: 0.5, drift: '-14px', glyph: '❅' },
+]
+
 const stats = [
   { value: '7–12', label: 'Age Range' },
   { value: '$155', label: 'Full 8 Weeks' },
@@ -21,14 +46,51 @@ export default function HeroSection() {
     <section
       className="hero-gradient"
       style={{
+        position: 'relative',
+        overflow: 'hidden',
         minHeight: 'calc(100vh - 64px)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
         padding: '80px 0 60px',
+        background: WINTER_THEME
+          ? 'linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 48%, #ECFEFF 100%)'
+          : undefined,
       }}
     >
-      <div className="container-app">
+      {/* Winter Snowfall Layer */}
+      {WINTER_THEME && (
+        <div
+          aria-hidden="true"
+          className="winter-snow-layer"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            pointerEvents: 'none',
+            overflow: 'hidden',
+            zIndex: 1,
+          }}
+        >
+          {snowflakes.map((flake, i) => (
+            <span
+              key={i}
+              className="winter-snowflake"
+              style={{
+                left: flake.left,
+                fontSize: `${flake.size}px`,
+                opacity: flake.opacity,
+                animationDuration: flake.duration,
+                animationDelay: flake.delay,
+                ['--snow-drift' as string]: flake.drift,
+              }}
+            >
+              {flake.glyph}
+            </span>
+          ))}
+        </div>
+      )}
+
+      <div className="container-app" style={{ position: 'relative', zIndex: 2 }}>
         <div
           style={{
             maxWidth: '640px',
@@ -203,10 +265,45 @@ export default function HeroSection() {
           width: '280px',
           height: '280px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(20,184,166,0.1) 0%, transparent 70%)',
+          background: WINTER_THEME
+            ? 'radial-gradient(circle, rgba(56,189,248,0.14) 0%, transparent 70%)'
+            : 'radial-gradient(circle, rgba(20,184,166,0.1) 0%, transparent 70%)',
           pointerEvents: 'none',
         }}
       />
+
+      <style jsx>{`
+        .winter-snowflake {
+          position: absolute;
+          top: -28px;
+          color: #60A5FA;
+          text-shadow: 0 0 8px rgba(147, 197, 253, 0.85), 0 0 2px rgba(255, 255, 255, 0.9);
+          user-select: none;
+          will-change: transform;
+          animation-name: winterSnowFall;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+        }
+
+        @keyframes winterSnowFall {
+          0% {
+            transform: translate3d(0, -10px, 0) rotate(0deg);
+          }
+          50% {
+            transform: translate3d(var(--snow-drift, 16px), 48vh, 0) rotate(180deg);
+          }
+          100% {
+            transform: translate3d(0, 105vh, 0) rotate(360deg);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .winter-snowflake {
+            animation: none;
+            display: none;
+          }
+        }
+      `}</style>
     </section>
   )
 }
