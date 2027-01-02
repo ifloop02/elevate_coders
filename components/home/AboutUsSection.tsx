@@ -131,7 +131,7 @@ export default function AboutUsSection() {
               marginBottom: '14px',
             }}
           >
-            About Elevate Coders
+            About Elevate Coders Academy
           </span>
           <h2
             style={{
