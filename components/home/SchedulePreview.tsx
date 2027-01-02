@@ -274,7 +274,7 @@ export default function SchedulePreview() {
                 </div>
 
                 <div style={{ fontSize: '13px', lineHeight: 1.6, color: isCore ? '#047857' : '#6D28D9' }}>
-                  <strong>The Project:</strong> {w.project}
+                  <strong>What Your Kid Will Learn:</strong> {w.mastery}
                 </div>
               </div>
             )

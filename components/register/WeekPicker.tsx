@@ -234,9 +234,9 @@ export default function WeekPicker({ selectedIds, prerequisiteVerified, onChange
                 </div>
               )}
 
-              {week.project && (
+              {week.mastery && (
                 <div style={{ fontSize: '13px', color: isPro ? '#6D28D9' : '#047857', lineHeight: 1.5 }}>
-                  <strong>The Project:</strong> {week.project}
+                  <strong>What Your Kid Will Learn:</strong> {week.mastery}
                 </div>
               )}
             </div>

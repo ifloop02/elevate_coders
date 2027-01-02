@@ -116,7 +116,7 @@ export default function HeroSection() {
             }}
           >
             <Zap size={13} fill="currentColor" />
-            Winter 2027 Registration Open — Starts January 28th
+            Winter 2027 Registration Open - Starts January 28th
           </div>
 
           {/* Headline */}
