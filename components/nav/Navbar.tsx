@@ -180,6 +180,33 @@ export default function Navbar() {
 
         {/* CTA */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <a
+            href="https://www.instagram.com/elevateaguild/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow Elevate Guild on Instagram"
+            title="Follow @elevateaguild on Instagram"
+            className="hidden-mobile"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '36px',
+              height: '36px',
+              borderRadius: 'var(--radius-full)',
+              color: 'var(--text-secondary)',
+              border: '1px solid var(--border-light)',
+              background: 'var(--bg-white)',
+              textDecoration: 'none',
+              transition: 'all var(--transition-fast)',
+            }}
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          </a>
           <Link
             href="/register"
             className="btn btn-primary btn-sm hidden-mobile"
@@ -239,6 +266,30 @@ export default function Navbar() {
               </Link>
             )
           })}
+          <a
+            href="https://www.instagram.com/elevateaguild/"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 14px',
+              borderRadius: 'var(--radius-md)',
+              fontSize: '15px',
+              fontWeight: 500,
+              textDecoration: 'none',
+              color: 'var(--brand-purple)',
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+            Instagram (@elevateaguild)
+          </a>
           <Link
             href="/register"
             onClick={() => setMobileOpen(false)}

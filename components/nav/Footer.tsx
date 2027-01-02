@@ -44,7 +44,7 @@ export default function Footer() {
         </div>
 
         <div style={{ fontSize: '13px', color: 'var(--text-secondary)', display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center' }}>
-          <span>© 2026 Elevate Coders. All rights reserved.</span>
+          <span>© 2027 Elevate Coders. All rights reserved.</span>
           <span>|</span>
           <Link
             href="/privacy"
@@ -57,8 +57,29 @@ export default function Footer() {
             href="/terms"
             style={{ color: 'var(--text-secondary)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
           >
-            Terms of Use & Camp Policies
+            Terms of Use &amp; Camp Policies
           </Link>
+          <span>|</span>
+          <a
+            href="https://www.instagram.com/elevateaguild/"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              color: 'var(--brand-purple)',
+              fontWeight: 600,
+              textDecoration: 'none',
+            }}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+            @elevateaguild
+          </a>
         </div>
 
         <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
